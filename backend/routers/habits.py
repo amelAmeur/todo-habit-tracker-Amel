@@ -151,3 +151,19 @@ async def heatmap(habit_id: str):
         raise HTTPException(status_code=404, detail="Habit not found")
 
     return habit["history"]
+# -----------------------------------
+# 8️⃣ Supprimer une habitude
+# -----------------------------------
+@router.delete("/{habit_id}")
+async def delete_habit(habit_id: str):
+    try:
+        oid = ObjectId(habit_id)
+    except:
+        raise HTTPException(status_code=400, detail="Invalid ID")
+    
+    result = await db.habits.delete_one({"_id": oid})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Habit not found")
+    
+    return {"message": "Habit deleted successfully"}

@@ -25,6 +25,14 @@ def create_task(task):
 def update_task(task_id, data):
     return requests.put(f"{API_URL}/tasks/{task_id}", json=data).json()
 
+# ---------- Tasks ----------
+def delete_task(task_id):
+    """
+    Delete a task by its ID
+    """
+    return requests.delete(f"{API_URL}/tasks/{task_id}").json()
+
+
 
 # ---------- Habits ----------
 def get_habits(workspace_id):
@@ -36,6 +44,13 @@ def create_habit(habit):
 def check_habit(habit_id):
     return requests.post(f"{API_URL}/habits/{habit_id}/check").json()
 
+def delete_habit(habit_id):
+    return requests.delete(f"{API_URL}/habits/{habit_id}").json()
+
+def update_habit(habit_id, data):
+    return requests.put(f"{API_URL}/habits/{habit_id}", json=data).json()
+
+
 
 # ---------- Notes ----------
 def get_notes(workspace_id):
@@ -46,6 +61,12 @@ def create_note(note):
 
 def update_note(note_id, note):
     return requests.put(f"{API_URL}/notes/{note_id}", json=note).json()
+
+def delete_note(note_id):
+    """
+    Supprime une note par son ID
+    """
+    return requests.delete(f"{API_URL}/notes/{note_id}").json()
 
 
 # ---------- Analytics ----------
